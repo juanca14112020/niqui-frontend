@@ -17,6 +17,8 @@ interface Customer {
   phoneNumber: string
   isCalled: boolean
   isApproved: boolean
+  callbackCount: number
+  lastCallbackAt: string | null
   createdByName: string
   createdAt: string
 }
@@ -39,7 +41,8 @@ const filters = ref({
   phoneNumber: '',
   convenio: '',
   isCalled: '',
-  isApproved: ''
+  isApproved: '',
+  hasCalledBack: ''
 })
 
 const pagination = ref<PaginationInfo>({
@@ -112,6 +115,7 @@ const fetchCustomers = async () => {
     if (filters.value.convenio) params.convenio = filters.value.convenio
     if (filters.value.isCalled !== '') params.isCalled = filters.value.isCalled === 'true'
     if (filters.value.isApproved !== '') params.isApproved = filters.value.isApproved === 'true'
+    if (filters.value.hasCalledBack !== '') params.hasCalledBack = filters.value.hasCalledBack === 'true'
 
     const { data } = await api.get('/customers', { params })
     customers.value = data.items
@@ -235,6 +239,7 @@ const handleExport = async () => {
     if (filters.value.convenio) params.convenio = filters.value.convenio
     if (filters.value.isCalled !== '') params.isCalled = filters.value.isCalled === 'true'
     if (filters.value.isApproved !== '') params.isApproved = filters.value.isApproved === 'true'
+    if (filters.value.hasCalledBack !== '') params.hasCalledBack = filters.value.hasCalledBack === 'true'
 
     const response = await api.get('/customers/export', {
       params,
@@ -265,7 +270,7 @@ const applyFilters = () => {
 }
 
 const clearFilters = () => {
-  filters.value = { page: 1, pageSize: 20, search: '', phoneNumber: '', convenio: '', isCalled: '', isApproved: '' }
+  filters.value = { page: 1, pageSize: 20, search: '', phoneNumber: '', convenio: '', isCalled: '', isApproved: '', hasCalledBack: '' }
   fetchCustomers()
 }
 
@@ -355,7 +360,7 @@ onMounted(() => {
     </div>
 
     <!-- SECCIÓN DE FILTROS -->
-    <div class="bg-brand-card border border-brand-border rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 shadow-sm">
+    <div class="bg-brand-card border border-brand-border rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-7 gap-4 shadow-sm">
       <div>
         <label class="block text-xs font-semibold text-brand-muted mb-1">Buscar (Nombre/Apellido)</label>
         <input 
@@ -404,6 +409,15 @@ onMounted(() => {
         </select>
       </div>
 
+      <div>
+        <label class="block text-xs font-semibold text-brand-muted mb-1">¿Devolvió llamada?</label>
+        <select v-model="filters.hasCalledBack" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+          <option value="">Todos</option>
+          <option value="true">Sí</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+
       <div class="flex items-end gap-2">
         <button @click="applyFilters" class="bg-brand-green hover:bg-brand-green-hover text-white px-4 py-2 rounded text-sm font-medium transition-colors w-full">
           Filtrar
@@ -424,16 +438,17 @@ onMounted(() => {
             <th class="p-4 font-semibold text-brand-muted">Convenio</th>
             <th class="p-4 font-semibold text-brand-muted text-center">Llamado</th>
             <th class="p-4 font-semibold text-brand-muted text-center">Aceptó</th>
+            <th class="p-4 font-semibold text-brand-muted text-center">Devolvió llamada</th>
             <th class="p-4 font-semibold text-brand-muted">Creado Por</th>
             <th class="p-4 font-semibold text-brand-muted">Fecha</th>
           </tr>
         </thead>
         <tbody>
           <tr v-if="loading" class="border-b border-brand-border">
-            <td colspan="7" class="p-8 text-center text-brand-muted">Cargando clientes...</td>
+            <td colspan="8" class="p-8 text-center text-brand-muted">Cargando clientes...</td>
           </tr>
           <tr v-else-if="customers.length === 0" class="border-b border-brand-border">
-            <td colspan="7" class="p-8 text-center text-brand-muted">No se encontraron clientes con estos filtros.</td>
+            <td colspan="8" class="p-8 text-center text-brand-muted">No se encontraron clientes con estos filtros.</td>
           </tr>
           <tr v-else v-for="c in customers" :key="c.customerId" class="border-b border-brand-border hover:bg-white/5 transition-colors">
             <td class="p-4 text-sm">{{ c.fullName }} </td>
@@ -466,6 +481,18 @@ onMounted(() => {
                   class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform"
                 />
               </button>
+            </td>
+
+            <!-- Devolvió llamada (se llena solo desde el webhook de llamadas entrantes de Twilio) -->
+            <td class="p-4 text-sm text-center">
+              <span
+                v-if="c.callbackCount > 0"
+                class="inline-block bg-brand-green/20 text-brand-green border border-brand-green/40 px-2 py-1 rounded text-xs font-medium"
+                :title="c.lastCallbackAt ? 'Última: ' + new Date(c.lastCallbackAt + (c.lastCallbackAt.endsWith('Z') ? '' : 'Z')).toLocaleString() : ''"
+              >
+                Sí<span v-if="c.callbackCount > 1"> ({{ c.callbackCount }})</span>
+              </span>
+              <span v-else class="text-xs text-brand-muted">No</span>
             </td>
 
             <td class="p-4 text-sm">{{ c.createdByName }}</td>
