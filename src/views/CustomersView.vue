@@ -69,6 +69,31 @@ const massCallConfig = ref({
   timeSlot: ''
 })
 
+// --- SALDO DE TWILIO ---
+const LOW_BALANCE_THRESHOLD = 5 // Por debajo de este valor el saldo se muestra en rojo
+const twilioBalance = ref<{ balance: number | null; currency: string } | null>(null)
+const balanceLoading = ref(false)
+const balanceError = ref(false)
+
+const fetchTwilioBalance = async () => {
+  balanceLoading.value = true
+  balanceError.value = false
+  try {
+    const { data } = await api.get('/twilio/balance')
+    twilioBalance.value = data
+  } catch (error) {
+    console.error('Error consultando saldo de Twilio:', error)
+    balanceError.value = true
+  } finally {
+    balanceLoading.value = false
+  }
+}
+
+const formatBalance = (b: { balance: number | null; currency: string }) =>
+  b.balance === null
+    ? '—'
+    : new Intl.NumberFormat('es-CO', { style: 'currency', currency: b.currency || 'USD' }).format(b.balance)
+
 // --- FUNCIONES ---
 
 const handleLogout = async () => {
@@ -291,13 +316,40 @@ const nextPage = () => {
 onMounted(() => {
   fetchConvenios()
   fetchCustomers()
+  fetchTwilioBalance()
 })
 </script>
 
 <template>
   <div class="min-h-screen bg-brand-bg text-brand-text p-6 sm:p-8">
     <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
-      <h1 class="text-2xl font-bold">Gestión de Clientes</h1>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl font-bold">Gestión de Clientes</h1>
+
+        <!-- SALDO TWILIO -->
+        <div
+          class="flex items-center gap-2 text-sm border rounded-xl px-3 py-1.5"
+          :class="twilioBalance && twilioBalance.balance !== null && twilioBalance.balance < LOW_BALANCE_THRESHOLD
+            ? 'border-red-500/50 text-red-400 bg-red-500/10'
+            : 'border-brand-border text-brand-muted'"
+        >
+          <span>Saldo Twilio:</span>
+          <span v-if="balanceLoading && !twilioBalance">Cargando...</span>
+          <span v-else-if="balanceError" class="text-red-400">No disponible</span>
+          <span v-else-if="twilioBalance" class="font-semibold">{{ formatBalance(twilioBalance) }}</span>
+          <button
+            type="button"
+            @click="fetchTwilioBalance"
+            :disabled="balanceLoading"
+            title="Actualizar saldo"
+            class="hover:text-brand-text transition-colors disabled:opacity-50"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" :class="{ 'animate-spin': balanceLoading }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
       
       <!-- CONTENEDOR DE BOTONES -->
       <div class="flex flex-wrap items-center gap-2">
