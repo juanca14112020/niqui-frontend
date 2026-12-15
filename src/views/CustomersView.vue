@@ -348,6 +348,16 @@ onMounted(() => {
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </button>
+          <!-- Twilio no permite recargar por API: abre la página de pagos de la consola -->
+          <a
+            href="https://console.twilio.com/us1/billing/manage-billing/billing-overview"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Abrir la consola de Twilio para recargar saldo"
+            class="ml-1 text-xs font-medium text-white bg-brand-green hover:bg-brand-green-hover rounded-lg px-2 py-1 transition-colors"
+          >
+            Recargar
+          </a>
         </div>
       </div>
       
