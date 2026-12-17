@@ -5,6 +5,7 @@ import { useAuthStore } from '../stores/auth'
 import api from '../services/api'
 import ConfirmDeleteAllModal from '../components/ConfirmDeleteAllModal.vue'
 import CreateCustomerModal from '../components/CreateCustomerModal.vue'
+import ExportExcelModal, { type ExportOptions } from '../components/ExportExcelModal.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -19,7 +20,6 @@ interface Customer {
   isApproved: boolean
   callbackCount: number
   lastCallbackAt: string | null
-  createdByName: string
   createdAt: string
 }
 
@@ -59,6 +59,7 @@ const showDeleteAllModal = ref(false)
 const isDeletingAll = ref(false)
 
 const isExporting = ref(false)
+const showExportModal = ref(false)
 
 // --- ESTADO PARA LLAMADAS MASIVAS ---
 const showMassCallModal = ref(false)
@@ -255,16 +256,13 @@ const handleDeleteAll = async () => {
 }
 
 // Exportar a Excel
-const handleExport = async () => {
+const handleExport = async (options: ExportOptions) => {
   isExporting.value = true
   try {
-    const params: Record<string, any> = {}
-    if (filters.value.search) params.search = filters.value.search
-    if (filters.value.phoneNumber) params.phoneNumber = filters.value.phoneNumber
-    if (filters.value.convenio) params.convenio = filters.value.convenio
-    if (filters.value.isCalled !== '') params.isCalled = filters.value.isCalled === 'true'
-    if (filters.value.isApproved !== '') params.isApproved = filters.value.isApproved === 'true'
-    if (filters.value.hasCalledBack !== '') params.hasCalledBack = filters.value.hasCalledBack === 'true'
+    // segments se envía repetido (?segments=a&segments=b) para que ASP.NET lo lea como lista
+    const params = new URLSearchParams()
+    options.segments.forEach(s => params.append('segments', s))
+    if (options.convenio) params.append('convenio', options.convenio)
 
     const response = await api.get('/customers/export', {
       params,
@@ -280,6 +278,7 @@ const handleExport = async () => {
     link.click()
     link.remove()
     window.URL.revokeObjectURL(url)
+    showExportModal.value = false
   } catch (error) {
     console.error('Error exportando clientes:', error)
     alert('Hubo un error al generar el archivo Excel.')
@@ -386,7 +385,7 @@ onMounted(() => {
         </button>
         <button
           type="button"
-          @click="handleExport"
+          @click="showExportModal = true"
           :disabled="isExporting"
           class="text-sm text-brand-green border border-brand-green/30 hover:bg-brand-green/10 rounded-xl px-4 py-2 transition-colors disabled:opacity-50"
         >
@@ -501,16 +500,15 @@ onMounted(() => {
             <th class="p-4 font-semibold text-brand-muted text-center">Llamado</th>
             <th class="p-4 font-semibold text-brand-muted text-center">Aceptó</th>
             <th class="p-4 font-semibold text-brand-muted text-center">Devolvió llamada</th>
-            <th class="p-4 font-semibold text-brand-muted">Creado Por</th>
             <th class="p-4 font-semibold text-brand-muted">Fecha</th>
           </tr>
         </thead>
         <tbody>
           <tr v-if="loading" class="border-b border-brand-border">
-            <td colspan="8" class="p-8 text-center text-brand-muted">Cargando clientes...</td>
+            <td colspan="7" class="p-8 text-center text-brand-muted">Cargando clientes...</td>
           </tr>
           <tr v-else-if="customers.length === 0" class="border-b border-brand-border">
-            <td colspan="8" class="p-8 text-center text-brand-muted">No se encontraron clientes con estos filtros.</td>
+            <td colspan="7" class="p-8 text-center text-brand-muted">No se encontraron clientes con estos filtros.</td>
           </tr>
           <tr v-else v-for="c in customers" :key="c.customerId" class="border-b border-brand-border hover:bg-white/5 transition-colors">
             <td class="p-4 text-sm">{{ c.fullName }} </td>
@@ -557,7 +555,6 @@ onMounted(() => {
               <span v-else class="text-xs text-brand-muted">No</span>
             </td>
 
-            <td class="p-4 text-sm">{{ c.createdByName }}</td>
             <td class="p-4 text-sm">{{ new Date(c.createdAt).toLocaleDateString() }}</td>
           </tr>
         </tbody>
@@ -646,6 +643,13 @@ onMounted(() => {
     </div>
 
     <!-- MODALES AUXILIARES -->
+    <ExportExcelModal
+      v-model="showExportModal"
+      :is-exporting="isExporting"
+      :convenios="convenios"
+      @confirm="handleExport"
+    />
+
     <ConfirmDeleteAllModal
       v-model="showDeleteAllModal"
       :is-deleting="isDeletingAll"
