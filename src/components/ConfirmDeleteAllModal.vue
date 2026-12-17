@@ -40,7 +40,7 @@ function handleConfirm() {
     >
       <div class="w-full max-w-sm bg-brand-card border border-brand-border rounded-2xl p-6 shadow-2xl">
         <div class="flex items-center gap-3 mb-4">
-          <div class="h-10 w-10 rounded-xl bg-red-500/15 flex items-center justify-center text-red-400 shrink-0">
+          <div class="h-10 w-10 rounded-xl bg-red-500/15 flex items-center justify-center text-red-600 dark:text-red-400 shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.18 14.18A1.5 1.5 0 003.36 20.5h17.28a1.5 1.5 0 001.25-2.46L13.71 3.86a1.5 1.5 0 00-2.42 0z" />
             </svg>
@@ -49,7 +49,7 @@ function handleConfirm() {
         </div>
 
         <p class="text-sm text-brand-muted mb-4">
-          Esta acción es <span class="text-red-400 font-semibold">irreversible</span> y va a eliminar
+          Esta acción es <span class="text-red-600 dark:text-red-400 font-semibold">irreversible</span> y va a eliminar
           <span class="text-brand-text">todos</span> los registros de clientes de la base de datos.
         </p>
 

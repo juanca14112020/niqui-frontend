@@ -71,7 +71,7 @@ function handleSubmit() {
               v-model="fullName"
               type="text"
               placeholder="Ej. Juan Pérez"
-              class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm text-brand-text outline-none focus:border-brand-green transition-colors"
+              class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm text-brand-text outline-none focus:border-brand-primary transition-colors"
             />
           </div>
 
@@ -81,13 +81,13 @@ function handleSubmit() {
               v-model="convenio"
               type="text"
               placeholder="Ej. Convenio Sena"
-              class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm text-brand-text outline-none focus:border-brand-green transition-colors"
+              class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm text-brand-text outline-none focus:border-brand-primary transition-colors"
             />
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-brand-muted mb-1">Teléfono</label>
-            <div class="flex items-center border border-brand-border rounded bg-brand-bg focus-within:border-brand-green transition-colors">
+            <div class="flex items-center border border-brand-border rounded bg-brand-bg focus-within:border-brand-primary transition-colors">
               <span class="px-3 text-sm text-brand-muted border-r border-brand-border">+57</span>
               <input
                 v-model="phone"
@@ -113,7 +113,7 @@ function handleSubmit() {
             <button
               type="submit"
               :disabled="isSaving"
-              class="flex-1 rounded bg-brand-green hover:bg-brand-green-hover disabled:opacity-60 text-white text-sm font-semibold py-2.5 transition-colors"
+              class="flex-1 rounded bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 text-white text-sm font-semibold py-2.5 transition-colors"
             >
               {{ isSaving ? 'Guardando...' : 'Guardar' }}
             </button>

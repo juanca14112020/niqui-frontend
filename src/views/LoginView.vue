@@ -20,13 +20,13 @@ function handleSubmit() {
     >
       <!-- Titulo (sin logo, tal como se pidio) -->
       <h1 class="text-center text-xl font-bold tracking-wide text-brand-text mb-8">
-        BC CONSULTORES
+        LE&amp;KA
       </h1>
 
       <form @submit.prevent="handleSubmit" class="space-y-4">
         <!-- Email -->
         <div
-          class="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-bg/40 px-4 py-3 focus-within:border-brand-green transition-colors"
+          class="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-bg/40 px-4 py-3 focus-within:border-brand-primary transition-colors"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -42,7 +42,7 @@ function handleSubmit() {
 
         <!-- Password -->
         <div
-          class="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-bg/40 px-4 py-3 focus-within:border-brand-green transition-colors"
+          class="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-bg/40 px-4 py-3 focus-within:border-brand-primary transition-colors"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <rect x="4" y="10" width="16" height="10" rx="2" />
@@ -67,7 +67,7 @@ function handleSubmit() {
         </div>
 
         <!-- Mensaje de error -->
-        <p v-if="auth.errorMessage" class="text-sm text-red-400 text-center">
+        <p v-if="auth.errorMessage" class="text-sm text-red-600 dark:text-red-400 text-center">
           {{ auth.errorMessage }}
         </p>
 
@@ -75,7 +75,7 @@ function handleSubmit() {
         <button
           type="submit"
           :disabled="auth.isLoading"
-          class="w-full bg-brand-green hover:bg-brand-green-hover disabled:opacity-60 transition-colors text-white font-semibold rounded-xl py-3 text-sm"
+          class="w-full bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 transition-colors text-white font-semibold rounded-xl py-3 text-sm"
         >
           {{ auth.isLoading ? 'Ingresando...' : 'Sign in' }}
         </button>
@@ -91,7 +91,7 @@ function handleSubmit() {
       <!-- Contacto -->
       <p class="text-center text-sm text-brand-muted">
         Don't have an account?
-        <a href="#" class="text-brand-green hover:underline">Contact us</a>
+        <a href="#" class="text-brand-primary hover:underline">Contact us</a>
       </p>
     </div>
   </div>

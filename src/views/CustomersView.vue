@@ -329,12 +329,12 @@ onMounted(() => {
         <div
           class="flex items-center gap-2 text-sm border rounded-xl px-3 py-1.5"
           :class="twilioBalance && twilioBalance.balance !== null && twilioBalance.balance < LOW_BALANCE_THRESHOLD
-            ? 'border-red-500/50 text-red-400 bg-red-500/10'
+            ? 'border-red-500/50 text-red-600 dark:text-red-400 bg-red-500/10'
             : 'border-brand-border text-brand-muted'"
         >
           <span>Saldo Twilio:</span>
           <span v-if="balanceLoading && !twilioBalance">Cargando...</span>
-          <span v-else-if="balanceError" class="text-red-400">No disponible</span>
+          <span v-else-if="balanceError" class="text-red-600 dark:text-red-400">No disponible</span>
           <span v-else-if="twilioBalance" class="font-semibold">{{ formatBalance(twilioBalance) }}</span>
           <button
             type="button"
@@ -353,7 +353,7 @@ onMounted(() => {
             target="_blank"
             rel="noopener noreferrer"
             title="Abrir la consola de Twilio para recargar saldo"
-            class="ml-1 text-xs font-medium text-white bg-brand-green hover:bg-brand-green-hover rounded-lg px-2 py-1 transition-colors"
+            class="ml-1 text-xs font-medium text-white bg-brand-primary hover:bg-brand-primary-hover rounded-lg px-2 py-1 transition-colors"
           >
             Recargar
           </a>
@@ -372,14 +372,14 @@ onMounted(() => {
         <button
           type="button"
           @click="showMassCallModal = true"
-          class="text-sm text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/10 rounded-xl px-4 py-2 transition-colors"
+          class="text-sm text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/10 rounded-xl px-4 py-2 transition-colors"
         >
           Llamadas masivas
         </button>
         <button
           type="button"
           @click="goToBulkImport"
-          class="text-sm text-sky-400 border border-sky-500/30 hover:bg-sky-500/10 rounded-xl px-4 py-2 transition-colors"
+          class="text-sm text-sky-600 dark:text-sky-400 border border-sky-500/30 hover:bg-sky-500/10 rounded-xl px-4 py-2 transition-colors"
         >
           Cargar base de datos
         </button>
@@ -387,21 +387,21 @@ onMounted(() => {
           type="button"
           @click="showExportModal = true"
           :disabled="isExporting"
-          class="text-sm text-brand-green border border-brand-green/30 hover:bg-brand-green/10 rounded-xl px-4 py-2 transition-colors disabled:opacity-50"
+          class="text-sm text-brand-primary border border-brand-primary/30 hover:bg-brand-primary/10 rounded-xl px-4 py-2 transition-colors disabled:opacity-50"
         >
           {{ isExporting ? 'Generando...' : 'Exportar a Excel' }}
         </button>
         <button
           type="button"
           @click="showDeleteAllModal = true"
-          class="text-sm text-red-400 border border-red-500/30 hover:bg-red-500/10 rounded-xl px-4 py-2 transition-colors"
+          class="text-sm text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/10 rounded-xl px-4 py-2 transition-colors"
         >
           Borrar toda la base de datos
         </button>
         <button
           type="button"
           @click="showCreateModal = true"
-          class="text-sm text-white bg-brand-green hover:bg-brand-green-hover rounded-xl px-4 py-2 transition-colors"
+          class="text-sm text-white bg-brand-primary hover:bg-brand-primary-hover rounded-xl px-4 py-2 transition-colors"
         >
           Agregar cliente
         </button>
@@ -410,7 +410,7 @@ onMounted(() => {
         <button
           type="button"
           @click="handleLogout"
-          class="text-sm text-red-400 border border-red-500/30 hover:bg-red-500/20 hover:border-red-500/60 rounded-xl px-4 py-2 transition-colors flex items-center gap-1.5 ml-2"
+          class="text-sm text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/20 hover:border-red-500/60 rounded-xl px-4 py-2 transition-colors flex items-center gap-1.5 ml-2"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -428,7 +428,7 @@ onMounted(() => {
           v-model="filters.search" 
           type="text" 
           placeholder="Ej. Juan Pérez" 
-          class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors"
+          class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors"
           @keyup.enter="applyFilters"
         />
       </div>
@@ -439,14 +439,14 @@ onMounted(() => {
           v-model="filters.phoneNumber" 
           type="text" 
           placeholder="Ej. 3001234567" 
-          class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors"
+          class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors"
           @keyup.enter="applyFilters"
         />
       </div>
 
       <div>
         <label class="block text-xs font-semibold text-brand-muted mb-1">Convenio</label>
-        <select v-model="filters.convenio" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+        <select v-model="filters.convenio" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors">
           <option value="">Todos los convenios</option>
           <option v-for="c in convenios" :key="c" :value="c">{{ c }}</option>
         </select>
@@ -454,7 +454,7 @@ onMounted(() => {
 
       <div>
         <label class="block text-xs font-semibold text-brand-muted mb-1">¿Llamado?</label>
-        <select v-model="filters.isCalled" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+        <select v-model="filters.isCalled" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors">
           <option value="">Todos</option>
           <option value="true">Sí</option>
           <option value="false">No</option>
@@ -463,7 +463,7 @@ onMounted(() => {
 
       <div>
         <label class="block text-xs font-semibold text-brand-muted mb-1">¿Aceptó?</label>
-        <select v-model="filters.isApproved" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+        <select v-model="filters.isApproved" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors">
           <option value="">Todos</option>
           <option value="true">Sí</option>
           <option value="false">No</option>
@@ -472,7 +472,7 @@ onMounted(() => {
 
       <div>
         <label class="block text-xs font-semibold text-brand-muted mb-1">¿Devolvió llamada?</label>
-        <select v-model="filters.hasCalledBack" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+        <select v-model="filters.hasCalledBack" class="w-full bg-brand-bg border border-brand-border rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors">
           <option value="">Todos</option>
           <option value="true">Sí</option>
           <option value="false">No</option>
@@ -480,7 +480,7 @@ onMounted(() => {
       </div>
 
       <div class="flex items-end gap-2">
-        <button @click="applyFilters" class="bg-brand-green hover:bg-brand-green-hover text-white px-4 py-2 rounded text-sm font-medium transition-colors w-full">
+        <button @click="applyFilters" class="bg-brand-primary hover:bg-brand-primary-hover text-white px-4 py-2 rounded text-sm font-medium transition-colors w-full">
           Filtrar
         </button>
         <button @click="clearFilters" class="bg-brand-bg border border-brand-border hover:bg-brand-border text-brand-text px-4 py-2 rounded text-sm font-medium transition-colors w-full">
@@ -510,7 +510,7 @@ onMounted(() => {
           <tr v-else-if="customers.length === 0" class="border-b border-brand-border">
             <td colspan="7" class="p-8 text-center text-brand-muted">No se encontraron clientes con estos filtros.</td>
           </tr>
-          <tr v-else v-for="c in customers" :key="c.customerId" class="border-b border-brand-border hover:bg-white/5 transition-colors">
+          <tr v-else v-for="c in customers" :key="c.customerId" class="border-b border-brand-border hover:bg-brand-primary/5 transition-colors">
             <td class="p-4 text-sm">{{ c.fullName }} </td>
             <td class="p-4 text-sm">{{ c.phoneNumber }}</td>
             <td class="p-4 text-sm"><span class="bg-brand-bg border border-brand-border px-2 py-1 rounded text-xs text-brand-muted">{{ c.convenio }}</span></td>
@@ -519,7 +519,7 @@ onMounted(() => {
             <td class="p-4 text-sm text-center">
               <button
                 @click="toggleStatus(c, 'isCalled')"
-                :class="c.isCalled ? 'bg-brand-green' : 'bg-brand-border'"
+                :class="c.isCalled ? 'bg-brand-primary' : 'bg-brand-border'"
                 class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none"
               >
                 <span
@@ -533,7 +533,7 @@ onMounted(() => {
             <td class="p-4 text-sm text-center">
               <button
                 @click="toggleStatus(c, 'isApproved')"
-                :class="c.isApproved ? 'bg-brand-green' : 'bg-brand-border'"
+                :class="c.isApproved ? 'bg-brand-primary' : 'bg-brand-border'"
                 class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none"
               >
                 <span
@@ -547,7 +547,7 @@ onMounted(() => {
             <td class="p-4 text-sm text-center">
               <span
                 v-if="c.callbackCount > 0"
-                class="inline-block bg-brand-green/20 text-brand-green border border-brand-green/40 px-2 py-1 rounded text-xs font-medium"
+                class="inline-block bg-brand-primary/20 text-brand-primary border border-brand-primary/40 px-2 py-1 rounded text-xs font-medium"
                 :title="c.lastCallbackAt ? 'Última: ' + new Date(c.lastCallbackAt + (c.lastCallbackAt.endsWith('Z') ? '' : 'Z')).toLocaleString() : ''"
               >
                 Sí<span v-if="c.callbackCount > 1"> ({{ c.callbackCount }})</span>
@@ -595,7 +595,7 @@ onMounted(() => {
         <div class="space-y-4">
           <div>
             <label class="block text-sm font-semibold text-brand-text mb-1">Convenio a llamar</label>
-            <select v-model="massCallConfig.convenio" class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+            <select v-model="massCallConfig.convenio" class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors">
               <option value="" disabled>Seleccione un convenio</option>
               <option value="Cualquiera">Cualquiera (Todos los convenios)</option>
               <option v-for="c in convenios" :key="c" :value="c">{{ c }}</option>
@@ -609,13 +609,13 @@ onMounted(() => {
               type="number" 
               min="1" 
               placeholder="Ej. 100" 
-              class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors"
+              class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors"
             />
           </div>
 
           <div>
             <label class="block text-sm font-semibold text-brand-text mb-1">Franja horaria (Hora Colombia)</label>
-            <select v-model="massCallConfig.timeSlot" class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-green transition-colors">
+            <select v-model="massCallConfig.timeSlot" class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-primary transition-colors">
               <option value="" disabled>Seleccione una franja</option>
               <option value="all_day">Todo el día (9:00 AM - 12:00 PM y 2:00 PM - 5:00 PM)</option>
               <option value="morning">Mañana (9:00 AM - 12:00 PM)</option>
@@ -634,7 +634,7 @@ onMounted(() => {
           <button 
             @click="handleMassCalls" 
             :disabled="!massCallConfig.convenio || !massCallConfig.targetCalls || !massCallConfig.timeSlot || isBulkCalling"
-            class="px-4 py-2 text-sm bg-brand-green text-white rounded-xl hover:bg-brand-green-hover transition-colors disabled:opacity-50"
+            class="px-4 py-2 text-sm bg-brand-primary text-white rounded-xl hover:bg-brand-primary-hover transition-colors disabled:opacity-50"
           >
             {{ isBulkCalling ? 'Iniciando...' : 'Iniciar Ejecución' }}
           </button>

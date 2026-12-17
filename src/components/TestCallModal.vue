@@ -54,7 +54,7 @@ function handleSubmit() {
         <form @submit.prevent="handleSubmit" class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-brand-muted mb-1">Número de teléfono</label>
-            <div class="flex items-center border border-brand-border rounded bg-brand-bg focus-within:border-brand-green transition-colors">
+            <div class="flex items-center border border-brand-border rounded bg-brand-bg focus-within:border-brand-primary transition-colors">
               <span class="px-3 text-sm text-brand-muted border-r border-brand-border">+57</span>
               <input
                 v-model="phone"
@@ -80,7 +80,7 @@ function handleSubmit() {
             <button
               type="submit"
               :disabled="isCalling"
-              class="flex-1 rounded bg-brand-green hover:bg-brand-green-hover disabled:opacity-60 text-white text-sm font-semibold py-2.5 transition-colors"
+              class="flex-1 rounded bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 text-white text-sm font-semibold py-2.5 transition-colors"
             >
               {{ isCalling ? 'Llamando...' : 'Iniciar llamada' }}
             </button>

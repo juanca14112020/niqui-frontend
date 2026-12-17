@@ -2,9 +2,9 @@
 defineProps<{ role: string }>()
 
 const colors: Record<string, string> = {
-    Developer: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
-    SuperAdmin: 'bg-grand-green/15 text-brand-green border-brand-green/30',
-    Admin: 'bg-sky-500/15 text-sky-400 border-sky-500/30'
+    Developer: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    SuperAdmin: 'bg-grand-green/15 text-brand-primary border-brand-primary/30',
+    Admin: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30'
 }
 </script>
 

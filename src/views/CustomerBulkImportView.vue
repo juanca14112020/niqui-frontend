@@ -114,7 +114,7 @@ async function handleUpload() {
         @drop.prevent="handleDrop"
         @click="fileInput?.click()"
         class="border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-colors"
-        :class="isDragging ? 'border-brand-green bg-brand-green/5' : 'border-brand-border bg-brand-card hover:border-brand-green/40'"
+        :class="isDragging ? 'border-brand-primary bg-brand-primary/5' : 'border-brand-border bg-brand-card hover:border-brand-primary/40'"
       >
         <input
           ref="fileInput"
@@ -125,13 +125,13 @@ async function handleUpload() {
         />
 
         <div class="flex flex-col items-center gap-3">
-          <div class="h-12 w-12 rounded-xl bg-brand-green/10 flex items-center justify-center text-brand-green">
+          <div class="h-12 w-12 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7 9m5-5l5 5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" />
             </svg>
           </div>
           <p class="text-sm text-brand-text">
-            Arrastrá el archivo acá o <span class="text-brand-green font-medium">hacé clic para elegirlo</span>
+            Arrastrá el archivo acá o <span class="text-brand-primary font-medium">hacé clic para elegirlo</span>
           </p>
           <p class="text-xs text-brand-muted">Formatos aceptados: .xlsx, .xls</p>
         </div>
@@ -143,7 +143,7 @@ async function handleUpload() {
         class="border border-brand-border bg-brand-card rounded-2xl p-5 flex items-center justify-between gap-4"
       >
         <div class="flex items-center gap-3 min-w-0">
-          <div class="h-10 w-10 rounded-xl bg-brand-green/10 flex items-center justify-center text-brand-green shrink-0">
+          <div class="h-10 w-10 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6M9 8h1M5 21h14a2 2 0 002-2V7l-5-5H5a2 2 0 00-2 2v15a2 2 0 002 2z" />
             </svg>
@@ -167,7 +167,7 @@ async function handleUpload() {
       </div>
 
       <!-- Error general -->
-      <p v-if="errorMessage" class="text-sm text-red-400 mt-4">{{ errorMessage }}</p>
+      <p v-if="errorMessage" class="text-sm text-red-600 dark:text-red-400 mt-4">{{ errorMessage }}</p>
 
       <!-- Boton subir -->
       <button
@@ -175,7 +175,7 @@ async function handleUpload() {
         type="button"
         @click="handleUpload"
         :disabled="isUploading"
-        class="w-full mt-4 bg-brand-green hover:bg-brand-green-hover disabled:opacity-60 transition-colors text-white font-semibold rounded-xl py-3 text-sm"
+        class="w-full mt-4 bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 transition-colors text-white font-semibold rounded-xl py-3 text-sm"
       >
         {{ isUploading ? 'Procesando archivo...' : 'Subir e importar clientes' }}
       </button>
@@ -189,12 +189,12 @@ async function handleUpload() {
             <p class="text-2xl font-bold text-brand-text">{{ result.totalRows }}</p>
             <p class="text-xs text-brand-muted mt-1">Filas leídas</p>
           </div>
-          <div class="rounded-xl border border-brand-green/30 bg-brand-green/5 p-4 text-center">
-            <p class="text-2xl font-bold text-brand-green">{{ result.inserted }}</p>
+          <div class="rounded-xl border border-brand-primary/30 bg-brand-primary/5 p-4 text-center">
+            <p class="text-2xl font-bold text-brand-primary">{{ result.inserted }}</p>
             <p class="text-xs text-brand-muted mt-1">Insertados</p>
           </div>
           <div class="rounded-xl border border-red-500/30 bg-red-500/5 p-4 text-center">
-            <p class="text-2xl font-bold text-red-400">{{ result.rejected }}</p>
+            <p class="text-2xl font-bold text-red-600 dark:text-red-400">{{ result.rejected }}</p>
             <p class="text-xs text-brand-muted mt-1">Rechazados</p>
           </div>
         </div>
@@ -213,7 +213,7 @@ async function handleUpload() {
         <button
           type="button"
           @click="removeFile"
-          class="mt-5 text-sm text-brand-green hover:underline"
+          class="mt-5 text-sm text-brand-primary hover:underline"
         >
           Subir otro archivo
         </button>

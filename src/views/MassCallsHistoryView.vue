@@ -43,10 +43,10 @@ const goBack = () => {
 
 const getStatusStyles = (status: string) => {
   switch (status) {
-    case 'Completed': return 'bg-brand-green/20 text-brand-green border border-brand-green/50'
-    case 'Running': return 'bg-blue-500/20 text-blue-400 border border-blue-500/50'
-    case 'Timeout': return 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/50'
-    case 'Stopped': return 'bg-red-500/20 text-red-400 border border-red-500/50'
+    case 'Completed': return 'bg-brand-primary/20 text-brand-primary border border-brand-primary/50'
+    case 'Running': return 'bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-500/50'
+    case 'Timeout': return 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border border-yellow-500/50'
+    case 'Stopped': return 'bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/50'
     default: return 'bg-brand-border text-brand-muted'
   }
 }
@@ -95,7 +95,7 @@ const getStatusText = (status: string) => {
           <tr v-if="history.length === 0" class="border-b border-brand-border">
             <td colspan="6" class="p-8 text-center text-brand-muted">No hay registros de llamadas masivas.</td>
           </tr>
-          <tr v-else v-for="record in history" :key="record.id" class="border-b border-brand-border hover:bg-white/5 transition-colors">
+          <tr v-else v-for="record in history" :key="record.id" class="border-b border-brand-border hover:bg-brand-primary/5 transition-colors">
             <td class="p-4 text-sm">{{ new Date(record.createdAt).toLocaleString() }}</td>
             <td class="p-4 text-sm">
               <span class="bg-brand-bg border border-brand-border px-2 py-1 rounded text-xs text-brand-muted">{{ record.convenio }}</span>
@@ -108,13 +108,13 @@ const getStatusText = (status: string) => {
               </div>
               <div class="w-full bg-brand-bg rounded-full h-2 border border-brand-border overflow-hidden">
                 <div
-                  class="bg-brand-green h-2 rounded-full transition-all duration-500"
+                  class="bg-brand-primary h-2 rounded-full transition-all duration-500"
                   :style="{ width: `${Math.min((record.callsMade / record.targetCalls) * 100, 100)}%` }">
                 </div>
               </div>
             </td>
 
-            <td class="p-4 text-sm text-center text-yellow-400">{{ record.skippedUnverified }}</td>
+            <td class="p-4 text-sm text-center text-yellow-600 dark:text-yellow-400">{{ record.skippedUnverified }}</td>
             <td class="p-4 text-sm text-center">{{ record.timeLimitMinutes }} min</td>
 
             <td class="p-4 text-sm text-center">

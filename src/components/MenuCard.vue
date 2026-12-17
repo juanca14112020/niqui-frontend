@@ -9,10 +9,10 @@ defineProps<{
 <template>
   <RouterLink
     :to="to"
-    class="group flex flex-col gap-3 rounded-2xl border border-brand-border bg-brand-card p-5 hover:border-brand-green/50 transition-colors"
+    class="group flex flex-col gap-3 rounded-2xl border border-brand-border bg-brand-card p-5 hover:border-brand-primary/50 transition-colors"
   >
     <div
-      class="h-10 w-10 rounded-xl bg-brand-green/10 flex items-center justify-center text-brand-green group-hover:bg-brand-green/20 transition-colors"
+      class="h-10 w-10 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary group-hover:bg-brand-primary/20 transition-colors"
     >
       <slot name="icon" />
     </div>

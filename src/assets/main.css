@@ -1,11 +1,68 @@
 @import "tailwindcss";
 
+/* Modo oscuro: se activa con la clase "dark" en <html> (ver composables/useTheme.ts) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-brand-bg: #f4f6f8;
-  --color-brand-card: #ffffff;
-  --color-brand-border: #e2e5ea;
-  --color-brand-green: #16a34a;
-  --color-brand-green-hover: #15803d;
-  --color-brand-text: #1f2430;
-  --color-bran-muted: #6b7280;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Tokens de la app: apuntan a variables que cambian con el modo (paleta de Convoka) */
+  --color-brand-bg: var(--soft);
+  --color-brand-card: var(--card);
+  --color-brand-border: var(--line);
+  --color-brand-primary: var(--primary);
+  --color-brand-primary-hover: var(--primary-hover);
+  --color-brand-text: var(--fg);
+  --color-brand-muted: var(--muted);
+  --color-brand-link: var(--link);
+}
+
+/* ---------- Modo estándar (claro) ---------- */
+:root {
+  --page: #ffffff;
+  --soft: #faf6f6;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #5c5c63;
+  --line: #ece6e6;
+  --primary: #e11d2e;
+  --primary-hover: #b91524;
+  --link: #c8102e;
+}
+
+/* ---------- Modo oscuro ---------- */
+.dark {
+  --page: #000000;
+  --soft: #0b0b0c;
+  --card: #121214;
+  --fg: #f5f5f5;
+  --muted: #a1a1aa;
+  --line: #26262a;
+  --primary: #e11d2e;
+  --primary-hover: #f0414f;
+  --link: #ff6b78;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--soft);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 }
