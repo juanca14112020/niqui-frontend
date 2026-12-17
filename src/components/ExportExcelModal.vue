@@ -75,23 +75,45 @@ function handleConfirm() {
           ¿A quiénes quieres incluir en el archivo? Puedes marcar varias opciones.
         </p>
 
-        <div class="space-y-2 mb-4">
+        <div class="space-y-2 mb-5">
           <label
             v-for="opt in SEGMENT_OPTIONS"
             :key="opt.value"
-            class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors"
+            class="group flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer select-none transition-all duration-200"
             :class="selected.includes(opt.value)
-              ? 'border-brand-primary/60 bg-brand-primary/10'
-              : 'border-brand-border hover:bg-brand-border/20'"
+              ? 'border-brand-primary bg-brand-primary/5 shadow-[0_6px_20px_-12px_var(--primary)]'
+              : 'border-brand-border bg-brand-card hover:border-brand-primary/40'"
           >
+            <!-- Input nativo oculto: mantiene teclado y accesibilidad -->
             <input
               v-model="selected"
               type="checkbox"
               :value="opt.value"
-              class="mt-0.5 h-4 w-4 accent-brand-primary"
+              class="peer sr-only"
             />
-            <span>
-              <span class="block text-sm text-brand-text font-medium">{{ opt.label }}</span>
+
+            <!-- Casilla personalizada -->
+            <span
+              class="grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 transition-all duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-primary/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-brand-card"
+              :class="selected.includes(opt.value)
+                ? 'border-brand-primary bg-brand-primary'
+                : 'border-brand-border bg-brand-card group-hover:border-brand-primary/60'"
+            >
+              <svg
+                class="h-3 w-3 text-white transition-transform duration-200"
+                :class="selected.includes(opt.value) ? 'scale-100' : 'scale-0'"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+
+            <span class="min-w-0">
+              <span
+                class="block text-sm font-medium transition-colors"
+                :class="selected.includes(opt.value) ? 'text-brand-primary' : 'text-brand-text'"
+              >{{ opt.label }}</span>
               <span class="block text-xs text-brand-muted">{{ opt.hint }}</span>
             </span>
           </label>
@@ -100,7 +122,7 @@ function handleConfirm() {
         <label class="block text-xs font-semibold text-brand-muted mb-1">Convenio</label>
         <select
           v-model="convenio"
-          class="w-full bg-brand-bg border border-brand-border rounded-xl px-3 py-2 text-sm text-brand-text focus:outline-none focus:border-brand-primary transition-colors mb-3"
+          class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-2.5 text-sm text-brand-text focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 transition-colors mb-3"
         >
           <option value="">Todos los convenios</option>
           <option v-for="c in convenios" :key="c" :value="c">{{ c }}</option>
